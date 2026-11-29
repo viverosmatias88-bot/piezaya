@@ -129,7 +129,7 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <div id="view" class="stack" style="flex:1"></div>
   </div>
 
-  <section class="biz" aria-labelledby="bizt">
+  <section class="biz" id="biz" aria-labelledby="bizt">
     <h3 id="bizt">Cómo gana PiezaYa</h3>
     <p class="small muted">El taller y el conductor pagan el precio publicado. La comisión la paga el proveedor y depende de la categoría de la pieza: no cuesta lo mismo vender unas pastillas que un motor.</p>
     <div class="tw"><table>
@@ -202,6 +202,7 @@ function setModo(m){
   S={modo:m,step:1,pat:S.pat,auto:S.auto,pieza:S.pieza,oferta:null,dest:null,done:false};
   document.getElementById("mTaller").setAttribute("aria-pressed",m==="taller");
   document.getElementById("mDueno").setAttribute("aria-pressed",m==="dueno");
+  document.getElementById("biz").hidden = m!=="taller";
   render();
 }
 document.getElementById("mTaller").onclick=()=>setModo("taller");
