@@ -10,11 +10,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@700&display=swap">
 <style>
-/* Layout: app de una columna (máx. 440px) dentro de un marco de teléfono; 3 pantallas como en la lámina + confirmación */
+/* Layout: app de una columna (máx. 440px) en marco de teléfono + bloque "Cómo funciona el negocio" debajo.
+   Paleta de marca PiezaYa: naranja señal (acción), azul noche (marca), crema taller (fondo). */
 :root{
   --bg:#f3f1ec; --surface:#ffffff; --tile:#ebe7df; --ink:#14181f; --muted:#5d6470; --line:#d9d4ca;
-  --accent:#ff7a1a; --accent-ink:#1b0e02; --accent-soft:#ffe6d3;
-  --ok:#1f8a4c; --ok-soft:#e1f3e8; --warn:#b4560f; --warn-soft:#fbe9da;
+  --brand:#1b2433; --accent:#ff7a1a; --accent-ink:#1b0e02; --accent-soft:#ffe6d3;
+  --ok:#1f8a4c; --ok-soft:#e1f3e8; --warn:#b4560f; --warn-soft:#fbe9da; --wa:#1f9d55;
   --frame:#14181f;
   --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
   --f-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -24,65 +25,80 @@
   :root:not([data-theme="light"]){
     color-scheme:dark;
     --bg:#0e1117; --surface:#171c24; --tile:#212834; --ink:#eef0f3; --muted:#9ba4b2; --line:#2c3441;
-    --accent:#ff8a33; --accent-soft:#3b2412; --ok:#5ccf8c; --ok-soft:#14301f; --warn:#f2a466; --warn-soft:#3a2516; --frame:#3a4352;
+    --brand:#eef0f3; --accent:#ff8a33; --accent-soft:#3b2412; --ok:#5ccf8c; --ok-soft:#14301f; --warn:#f2a466; --warn-soft:#3a2516; --wa:#4fd18b; --frame:#3a4352;
   }
 }
 :root[data-theme="dark"]{
   color-scheme:dark;
   --bg:#0e1117; --surface:#171c24; --tile:#212834; --ink:#eef0f3; --muted:#9ba4b2; --line:#2c3441;
-  --accent:#ff8a33; --accent-soft:#3b2412; --ok:#5ccf8c; --ok-soft:#14301f; --warn:#f2a466; --warn-soft:#3a2516; --frame:#3a4352;
+  --brand:#eef0f3; --accent:#ff8a33; --accent-soft:#3b2412; --ok:#5ccf8c; --ok-soft:#14301f; --warn:#f2a466; --warn-soft:#3a2516; --wa:#4fd18b; --frame:#3a4352;
 }
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);line-height:1.5;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
 .wrap{max-width:440px;margin:0 auto;padding-block:20px 40px;display:flex;flex-direction:column;gap:14px}
 .mode{display:grid;grid-template-columns:1fr 1fr;background:var(--tile);border-radius:12px;padding:4px;gap:4px}
-.mode button{border:0;background:transparent;color:var(--muted);padding:8px;border-radius:9px;font:600 .9rem var(--f-body);cursor:pointer}
+.mode button{border:0;background:transparent;color:var(--muted);padding:9px;border-radius:9px;font:600 .95rem var(--f-body);cursor:pointer}
 .mode button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.phone{background:var(--surface);border:10px solid var(--frame);border-radius:34px;padding:20px 18px 22px;display:flex;flex-direction:column;gap:14px;min-height:560px}
+.phone{background:var(--surface);border:10px solid var(--frame);border-radius:34px;padding:18px 18px 22px;display:flex;flex-direction:column;gap:14px;min-height:580px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.logo{font:700 1.15rem var(--f-display);letter-spacing:-.01em}
-.logo span{color:var(--accent)}
+.logo{display:flex;align-items:center;gap:8px;font:700 1.2rem var(--f-display);letter-spacing:-.01em;color:var(--brand)}
+.logo b{color:var(--accent);font-weight:700}
+.logo svg{flex:none}
+.city{font-size:.75rem;color:var(--muted);display:flex;align-items:center;gap:4px}
 .dots{display:flex;gap:5px}
 .dots i{width:22px;height:4px;border-radius:2px;background:var(--line)}
 .dots i.on{background:var(--accent)}
-h1,h2{font-family:var(--f-display);margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1,h2,h3{font-family:var(--f-display);margin:0;letter-spacing:-.01em;text-wrap:balance}
 h1{font-size:1.4rem;line-height:1.2}
-h2{font-size:1.05rem}
+h2{font-size:1.08rem}
+h3{font-size:1rem}
 p{margin:0}
-.muted{color:var(--muted)} .small{font-size:.85rem}
+.muted{color:var(--muted)} .small{font-size:.86rem}
 .stack{display:flex;flex-direction:column;gap:10px}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .between{justify-content:space-between}
-label{font-size:.9rem;color:var(--muted)}
-.field{font:600 1.1rem var(--f-body);width:100%;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink)}
+label{font-size:.92rem;color:var(--muted)}
+.field{font:600 1.15rem var(--f-body);width:100%;padding:13px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink)}
 .field.pat{font-family:var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
 .field:focus{outline:3px solid var(--accent);outline-offset:2px}
 .car{font-weight:600}
-.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:13px 16px;font:700 1.02rem var(--f-display);cursor:pointer;width:100%}
+.btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:12px;padding:14px 16px;font:700 1.05rem var(--f-display);cursor:pointer;width:100%}
 .btn:disabled{opacity:.4;cursor:not-allowed}
 .btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
-.link{background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:.88rem;cursor:pointer;text-decoration:underline;align-self:flex-start}
-.chip{background:var(--tile);border:0;color:var(--ink);border-radius:999px;padding:5px 11px;font:500 .84rem var(--f-body);cursor:pointer}
+.btn.wa{background:transparent;color:var(--wa);border:1.5px solid var(--wa)}
+.link{background:none;border:0;padding:0;color:var(--muted);font:inherit;font-size:.9rem;cursor:pointer;text-decoration:underline;align-self:flex-start}
+.chip{background:var(--tile);border:0;color:var(--ink);border-radius:999px;padding:6px 12px;font:500 .86rem var(--f-body);cursor:pointer}
 .chip.due{background:var(--warn-soft);color:var(--warn)}
+.chip small{font-family:var(--f-mono);color:var(--muted);margin-left:4px}
 button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-.err{color:var(--warn);font-size:.86rem;min-height:1.2em}
+.err{color:var(--warn);font-size:.88rem;min-height:1.2em}
 .list{display:flex;flex-direction:column;gap:10px}
-.opt{text-align:left;width:100%;background:var(--tile);color:var(--ink);border:2px solid transparent;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;cursor:pointer;font:inherit}
+.opt{text-align:left;width:100%;background:var(--tile);color:var(--ink);border:2px solid transparent;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;cursor:pointer;font:inherit}
 .opt:hover{border-color:var(--line)}
 .opt.sel{border-color:var(--accent);background:var(--accent-soft)}
 .opt .t{font-weight:600}
-.opt .p{font:700 1.05rem var(--f-display);font-variant-numeric:tabular-nums}
+.opt .p{font:700 1.08rem var(--f-display);font-variant-numeric:tabular-nums}
 .pill{font-size:.72rem;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
 .pill.ok{background:var(--ok-soft);color:var(--ok)}
 .pill.warn{background:var(--warn-soft);color:var(--warn)}
 .pill.n{background:var(--surface);color:var(--muted)}
-.compat{display:flex;align-items:center;gap:8px;background:var(--ok-soft);color:var(--ok);border-radius:10px;padding:8px 12px;font-size:.86rem;font-weight:600}
-.sum{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-variant-numeric:tabular-nums;font-size:.92rem}
-.sum .tot{font:700 1.1rem var(--f-display);border-top:1px solid var(--line);padding-top:8px}
+.pill.promo{background:var(--accent);color:var(--accent-ink)}
+.trust{display:grid;gap:6px;background:var(--ok-soft);color:var(--ok);border-radius:12px;padding:10px 12px;font-size:.86rem;font-weight:600}
+.trust span::before{content:"✓ "}
+.sum{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-variant-numeric:tabular-nums;font-size:.93rem}
+.sum .tot{font:700 1.12rem var(--f-display);border-top:1px solid var(--line);padding-top:8px}
+.sum .free{color:var(--ok);font-weight:600}
 .code{font:700 1.3rem var(--f-mono);letter-spacing:.14em;text-align:center;padding:10px;border:2px dashed var(--line);border-radius:12px}
 .check{width:56px;height:56px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;font-size:1.8rem;font-weight:700;align-self:center}
 .spacer{flex:1}
+.biz{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.biz table{width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums}
+.biz th,.biz td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.biz th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+.biz td:last-child,.biz th:last-child{text-align:right;white-space:nowrap}
+.tw{overflow-x:auto}
+.cat{font:700 .8rem var(--f-mono);background:var(--tile);border-radius:6px;padding:1px 6px}
 .foot{font-size:.75rem;color:var(--muted);text-align:center}
 @media (prefers-reduced-motion:no-preference){.screen{animation:in .22s ease-out}@keyframes in{from{transform:translateX(8px)}to{transform:none}}}
 </style>
@@ -95,9 +111,38 @@ button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
     <button type="button" id="mDueno" aria-pressed="false">Soy dueño de auto</button>
   </div>
   <div class="phone">
-    <div class="bar"><div class="logo">Pieza<span>Ya</span></div><div class="dots" id="dots"><i></i><i></i><i></i></div></div>
+    <div class="bar">
+      <div class="logo" aria-label="PiezaYa">
+        <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+          <rect x="1" y="6" width="30" height="20" rx="4" fill="var(--brand)"/>
+          <rect x="3.5" y="8.5" width="25" height="15" rx="2.5" fill="none" stroke="var(--surface)" stroke-width="1.2" opacity=".5"/>
+          <polygon points="16,9.5 21.6,12.75 21.6,19.25 16,22.5 10.4,19.25 10.4,12.75" fill="var(--accent)"/>
+          <circle cx="16" cy="16" r="2.6" fill="var(--brand)"/>
+        </svg>
+        <span>Pieza<b>Ya</b></span>
+      </div>
+      <div class="stack" style="gap:4px;align-items:flex-end">
+        <div class="dots" id="dots"><i></i><i></i><i></i></div>
+        <span class="city">📍 Puerto Montt</span>
+      </div>
+    </div>
     <div id="view" class="stack" style="flex:1"></div>
   </div>
+
+  <section class="biz" aria-labelledby="bizt">
+    <h3 id="bizt">Cómo gana PiezaYa</h3>
+    <p class="small muted">El taller y el conductor pagan el precio publicado. La comisión la paga el proveedor y depende de la categoría de la pieza: no cuesta lo mismo vender unas pastillas que un motor.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Cat.</th><th>Piezas</th><th>Comisión</th></tr></thead>
+      <tbody>
+        <tr><td><span class="cat">A</span></td><td>Mantención y desgaste: filtros, pastillas, bujías (hasta $50.000)</td><td>12 %</td></tr>
+        <tr><td><span class="cat">B</span></td><td>Piezas medianas: alternador, amortiguadores, embrague, carrocería ($50.000 a $250.000)</td><td>10 %</td></tr>
+        <tr><td><span class="cat">C</span></td><td>Piezas mayores: motor, caja de cambios (más de $250.000)</td><td>6 %, tope $60.000</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small"><span class="pill promo">Lanzamiento</span> 0 % de comisión los primeros 3 meses para talleres y proveedores de Puerto Montt.</p>
+  </section>
+
   <p class="foot">Prototipo para probar la idea. Autos, precios, proveedores y talleres son de ejemplo.</p>
 </div>
 
@@ -106,11 +151,11 @@ const CLP=n=>"$"+(Math.round(n/1000)*1000).toLocaleString("es-CL");
 const YEAR=2026,KM_ANO=17500;
 const AUTOS={
   KXTR26:{auto:"Hyundai Accent",anio:2012},
-  KXLP45:{auto:"Toyota Yaris",anio:2014},
-  GHTR21:{auto:"Chevrolet Sail",anio:2017},
+  HZPR52:{auto:"Nissan March",anio:2016},
+  SKGW84:{auto:"Great Wall Poer",anio:2022},
 };
-const MODELOS=["Suzuki Swift","Kia Rio 5","Nissan Versa","Mazda 3","Peugeot 208","Toyota Hilux","Chevrolet Spark","Mitsubishi L200"];
-/* precio base de la pieza nueva, costo de instalación, cada cuántos km se cambia */
+const MODELOS=["Suzuki Swift","Kia Rio 5","Nissan Versa","Mazda 3","Peugeot 208","Toyota Hilux","Chevrolet Sail","Toyota Yaris","Mitsubishi L200","MG ZS","Chery Tiggo 2"];
+/* base = precio pieza nueva; inst = instalación; cada = km entre cambios (0 = no depende del km) */
 const PIEZAS=[
   {n:"Alternador",base:62000,inst:35000,cada:150000},
   {n:"Pastillas de freno",base:28000,inst:20000,cada:35000},
@@ -119,21 +164,23 @@ const PIEZAS=[
   {n:"Kit correa de distribución",base:149000,inst:90000,cada:90000},
   {n:"Batería",base:84000,inst:5000,cada:70000},
   {n:"Bujías",base:24000,inst:15000,cada:40000},
+  {n:"Filtros y aceite",base:42000,inst:15000,cada:10000},
+  {n:"Parachoques delantero",base:95000,inst:45000,cada:0},
   {n:"Motor de partida",base:95000,inst:40000,cada:150000},
-  {n:"Motor completo",base:1450000,inst:450000,cada:400000},
+  {n:"Motor completo",base:1450000,inst:450000,cada:0},
 ];
 const OFERTAS=[
-  {n:"Desarmaduría A",f:.72,tipo:"Usado",stock:"En stock · retiro hoy",cls:"ok"},
-  {n:"Casa de repuestos B",f:1,tipo:"Nuevo alternativo",stock:"En stock · despacho mañana",cls:"ok"},
-  {n:"Desarmaduría C",f:.61,tipo:"Usado",stock:"Queda 1 unidad",cls:"warn"},
+  {n:"Desarmaduría A",f:.72,tipo:"Usado revisado",stock:"En stock · retiro hoy",cls:"ok",rating:4.7,ventas:312},
+  {n:"Casa de repuestos B",f:1,tipo:"Nuevo alternativo",stock:"En stock · despacho mañana",cls:"ok",rating:4.9,ventas:845},
+  {n:"Desarmaduría C",f:.61,tipo:"Usado revisado",stock:"Queda 1 unidad",cls:"warn",rating:4.5,ventas:128},
 ];
 const TALLERES=[
-  {n:"Taller Sur",km:1.2,f:1,hora:"Mañana 10:00",rating:4.8},
-  {n:"Taller Centro",km:2.4,f:1.086,hora:"Hoy 16:00",rating:4.6},
-  {n:"Taller Norte",km:3.1,f:.95,hora:"Jueves 09:30",rating:4.4},
+  {n:"Taller Sur",sector:"Mirasol",km:1.2,f:1,hora:"Mañana 10:00",rating:4.8,res:96},
+  {n:"Taller Centro",sector:"Centro",km:2.4,f:1.086,hora:"Hoy 16:00",rating:4.6,res:71},
+  {n:"Taller Pelluco",sector:"Pelluco",km:4.1,f:.95,hora:"Jueves 09:30",rating:4.4,res:38},
 ];
 const ENTREGAS=[
-  {n:"Despacho a mi taller",d:"Hoy entre 16:00 y 18:00",c:3990},
+  {n:"Despacho a mi taller",d:"Hoy entre 16:00 y 18:00",c:2990},
   {n:"Retiro en el local",d:"Desde hoy a las 12:00",c:0},
 ];
 
@@ -144,8 +191,8 @@ const norm=p=>p.toUpperCase().replace(/[^A-Z0-9]/g,"");
 const valida=p=>/^[A-Z]{4}\d{2}$/.test(p)||/^[A-Z]{2}\d{4}$/.test(p);
 const fmt=p=>p.length===6?(/^[A-Z]{4}/.test(p)?p.slice(0,4)+"·"+p.slice(4):p.slice(0,2)+"·"+p.slice(2)):p;
 function buscaAuto(p){
-  const a=AUTOS[p]||{auto:MODELOS[hash(p)%MODELOS.length],anio:2008+(hash(p)>>3)%15};
-  return {...a,km:(YEAR-a.anio)*KM_ANO};
+  const a=AUTOS[p]||{auto:MODELOS[hash(p)%MODELOS.length],anio:2008+(hash(p)>>3)%16};
+  return {...a,km:Math.max(8000,(YEAR-a.anio)*KM_ANO)};
 }
 const pieza=()=>PIEZAS.find(x=>x.n===S.pieza);
 const view=document.getElementById("view");
@@ -169,31 +216,35 @@ function render(){
 
 /* 1 · Busca por patente */
 function p1(){
-  const sug=S.auto?PIEZAS.filter(x=>x.cada<400000).map(x=>({x,falta:Math.ceil((S.auto.km+1)/x.cada)*x.cada-S.auto.km})).sort((a,b)=>a.falta/a.x.cada-b.falta/b.x.cada).slice(0,3):[];
+  const sug=S.auto?PIEZAS.filter(x=>x.cada).map(x=>({x,falta:Math.ceil((S.auto.km+1)/x.cada)*x.cada-S.auto.km})).sort((a,b)=>a.falta/a.x.cada-b.falta/b.x.cada).slice(0,3):[];
   view.innerHTML=`
-    <h1>${S.modo==="taller"?"Encuentra el repuesto para el auto que tienes en el taller":"Encuentra la pieza y dónde instalarla"}</h1>
+    <h1>${S.modo==="taller"?"Encuentra el repuesto para el auto que tienes en el taller":"Encuentra la pieza y un taller de confianza"}</h1>
     <form id="f" class="stack" novalidate>
       <label for="pat">${S.modo==="taller"?"Patente del auto":"Tu patente"}</label>
       <input id="pat" class="field pat" maxlength="8" autocomplete="off" placeholder="KXTR·26" value="${S.pat?fmt(S.pat):""}">
-      <p class="car" id="car">${S.auto?`${S.auto.auto} ${S.auto.anio}`:`<span class="muted small">Prueba con KXTR26, KXLP45 o cualquier patente</span>`}</p>
+      <p class="car" id="car">${S.auto?`${S.auto.auto} ${S.auto.anio} <span class="muted small">· ${S.auto.km.toLocaleString("es-CL")} km aprox.</span>`:`<span class="muted small">Escribe la patente o prueba con un ejemplo:</span>`}</p>
+      ${S.auto?"":`<div class="row">${Object.entries(AUTOS).map(([k,a])=>`<button type="button" class="chip" data-car="${k}">${a.auto}<small>${fmt(k)}</small></button>`).join("")}</div>`}
       <label for="pz">¿Qué pieza necesitas?</label>
       <input id="pz" class="field" list="piezas" placeholder="Alternador" value="${esc(S.pieza)}">
       <datalist id="piezas">${PIEZAS.map(x=>`<option value="${x.n}">`).join("")}</datalist>
-      ${sug.length?`<div class="stack"><span class="small muted">Por kilometraje (${S.auto.km.toLocaleString("es-CL")} km aprox.) le toca revisar:</span>
+      ${sug.length?`<div class="stack"><span class="small muted">Por su kilometraje, a este auto le toca revisar:</span>
         <div class="row">${sug.map(s=>`<button type="button" class="chip due" data-pz="${s.x.n}">${s.x.n}</button>`).join("")}</div></div>`:""}
       <p class="err" id="err" role="alert"></p>
       <div class="spacer"></div>
       <button class="btn" type="submit">Buscar</button>
+      ${S.modo==="taller"?`<p class="small muted" style="text-align:center">¿Prefieres no usar la app? Escríbenos la patente y la pieza por WhatsApp y te cotizamos nosotros.</p>`:""}
     </form>`;
   const pat=document.getElementById("pat"),pz=document.getElementById("pz"),car=document.getElementById("car");
   pat.oninput=()=>{const p=norm(pat.value);if(valida(p)){S.pat=p;S.auto=buscaAuto(p);render();const n=document.getElementById("pat");n.focus();n.setSelectionRange(n.value.length,n.value.length)}else{S.auto=null;car.innerHTML=`<span class="muted small">Escribe la patente completa</span>`}};
   pz.oninput=()=>{S.pieza=pz.value};
+  document.querySelectorAll("[data-car]").forEach(b=>b.onclick=()=>{S.pat=b.dataset.car;S.auto=buscaAuto(S.pat);S.pieza=pz.value;render()});
   document.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{S.pieza=b.dataset.pz;pz.value=S.pieza});
   document.getElementById("f").onsubmit=e=>{
     e.preventDefault();const err=document.getElementById("err");const p=norm(pat.value);
     if(!valida(p)) return err.textContent="Escribe la patente como sale en la placa: 4 letras y 2 números (KXTR26) o 2 letras y 4 números (BB1234).";
-    const m=PIEZAS.find(x=>x.n.toLowerCase()===pz.value.trim().toLowerCase())||PIEZAS.find(x=>pz.value.trim()&&x.n.toLowerCase().includes(pz.value.trim().toLowerCase()));
-    if(!m) return err.textContent="No encontramos esa pieza. Prueba con alternador, pastillas de freno, embrague o batería.";
+    const q=pz.value.trim().toLowerCase();
+    const m=PIEZAS.find(x=>x.n.toLowerCase()===q)||PIEZAS.find(x=>q&&x.n.toLowerCase().includes(q));
+    if(!m) return err.textContent="No encontramos esa pieza. Prueba con alternador, pastillas de freno, parachoques o batería.";
     S.pat=p;S.auto=buscaAuto(p);S.pieza=m.n;S.oferta=null;S.step=2;render();
   };
 }
@@ -205,11 +256,15 @@ function p2(){
   view.innerHTML=`
     <button class="link" id="back">← Cambiar búsqueda</button>
     <h2>${pz.n} · ${S.auto.auto} ${S.auto.anio}</h2>
-    <div class="compat">✓ Todas calzan con este auto. Si no calza, te devolvemos el dinero.</div>
+    <div class="trust">
+      <span>Todas calzan con este auto. Si no calza, te devolvemos el dinero.</span>
+      <span>Proveedores verificados en Puerto Montt.</span>
+    </div>
     <div class="list">${ofs.map(o=>`
       <button type="button" class="opt ${S.oferta===o.i?"sel":""}" data-o="${o.i}">
         <div class="row between"><span class="t">${o.n}</span><span class="p">${CLP(o.precio)}</span></div>
         <div class="row"><span class="pill n">${o.tipo}</span><span class="pill ${o.cls}">${o.stock}</span></div>
+        <span class="small muted">★ ${o.rating.toFixed(1)} · ${o.ventas} ventas en PiezaYa</span>
       </button>`).join("")}</div>
     <div class="spacer"></div>
     <button class="btn" id="next" ${S.oferta===null?"disabled":""}>${S.modo==="taller"?"Elegir entrega":"Elegir dónde instalarlo"}</button>`;
@@ -227,12 +282,13 @@ function p3(){
         <span class="small muted">${e.d}</span></button>`).join("")
     : TALLERES.map((t,i)=>`<button type="button" class="opt ${S.dest===i?"sel":""}" data-d="${i}">
         <div class="row between"><span class="t">${t.n} · ${t.km.toLocaleString("es-CL")} km</span><span class="p">${CLP(pz.inst*t.f)}</span></div>
-        <div class="row small"><span class="muted">${t.hora}</span><span class="pill ok">Con garantía</span><span class="muted">★ ${t.rating.toFixed(1)}</span></div></button>`).join("");
+        <div class="row small"><span class="muted">${t.hora}</span><span class="pill ok">Garantía 3 meses</span></div>
+        <span class="small muted">${t.sector}, Puerto Montt · ★ ${t.rating.toFixed(1)} (${t.res} reseñas)</span></button>`).join("");
   view.innerHTML=`
     <button class="link" id="back">← Volver a precios</button>
     <h2>${taller?"¿Cómo lo recibes?":"¿Dónde instalarlo?"}</h2>
     <div class="list">${ops}</div>
-    ${S.dest!==null?resumen():""}
+    ${S.dest!==null?resumen()+`<div class="trust"><span>Pago protegido: el proveedor recibe el dinero cuando ${taller?"el repuesto llega a tu taller":"el taller confirma que calzó"}.</span></div>`:""}
     <div class="spacer"></div>
     <button class="btn" id="pay" ${S.dest===null?"disabled":""}>${taller?"Pagar pedido":"Pagar y agendar"}</button>`;
   document.getElementById("back").onclick=()=>{S.step=2;render()};
@@ -249,6 +305,7 @@ function resumen(){
   return `<div class="sum">
     <span>${S.pieza} (${o.n})</span><span>${CLP(rep)}</span>
     <span>${S.modo==="taller"?"Despacho":"Instalación"}</span><span>${seg?CLP(seg):"Gratis"}</span>
+    <span>Cargo por servicio</span><span class="free">$0</span>
     <span class="tot">Total</span><span class="tot">${CLP(rep+seg)}</span>
   </div>`;
 }
@@ -260,13 +317,15 @@ function fin(){
     <h1 style="text-align:center">${taller?"Pedido confirmado":"Hora agendada"}</h1>
     <p class="muted" style="text-align:center">${taller
       ?`${S.pieza} para el ${S.auto.auto} ${S.auto.anio} (${fmt(S.pat)}). ${d.n}: ${d.d.toLowerCase()}.`
-      :`${d.n} te espera ${d.hora.toLowerCase()} para instalar ${S.pieza.toLowerCase()} en tu ${S.auto.auto}. La pieza llega directo al taller.`}</p>
+      :`${d.n} (${d.sector}) te espera ${d.hora.toLowerCase()} para instalar: ${S.pieza.toLowerCase()} en tu ${S.auto.auto}. La pieza llega directo al taller.`}</p>
     ${resumen()}
     <p class="small muted" style="text-align:center">Código</p>
     <div class="code">${S.code}</div>
-    <p class="small muted" style="text-align:center">En la app real la confirmación llega por WhatsApp.</p>
+    <button type="button" class="btn wa" id="wa">Seguir mi pedido por WhatsApp</button>
+    <p class="small muted" style="text-align:center" id="wamsg" hidden>En la app real te llegan los avisos al WhatsApp: cuando sale el repuesto, cuando llega y cuando está instalado.</p>
     <div class="spacer"></div>
     <button class="btn ghost" id="again">Hacer otra búsqueda</button>`;
+  document.getElementById("wa").onclick=()=>{document.getElementById("wamsg").hidden=false};
   document.getElementById("again").onclick=()=>{S={modo:S.modo,step:1,pat:"",auto:null,pieza:"",oferta:null,dest:null,done:false};render()};
 }
 render();
