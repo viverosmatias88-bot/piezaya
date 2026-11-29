@@ -60,6 +60,9 @@ p{margin:0}
 .between{justify-content:space-between}
 label{font-size:.92rem;color:var(--muted)}
 .field{font:600 1.15rem var(--f-body);width:100%;padding:13px 14px;border:2px solid var(--ink);border-radius:12px;background:var(--surface);color:var(--ink)}
+.field.sel{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:42px;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+  background-position:calc(100% - 22px) 52%,calc(100% - 16px) 52%;background-size:6px 6px;background-repeat:no-repeat}
 .field.pat{font-family:var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
 .field:focus{outline:3px solid var(--accent);outline-offset:2px}
 .car{font-weight:600}
@@ -226,8 +229,10 @@ function p1(){
       <p class="car" id="car">${S.auto?`${S.auto.auto} ${S.auto.anio} <span class="muted small">· ${S.auto.km.toLocaleString("es-CL")} km aprox.</span>`:`<span class="muted small">Escribe la patente o prueba con un ejemplo:</span>`}</p>
       ${S.auto?"":`<div class="row">${Object.entries(AUTOS).map(([k,a])=>`<button type="button" class="chip" data-car="${k}">${a.auto}<small>${fmt(k)}</small></button>`).join("")}</div>`}
       <label for="pz">¿Qué pieza necesitas?</label>
-      <input id="pz" class="field" list="piezas" placeholder="Alternador" value="${esc(S.pieza)}">
-      <datalist id="piezas">${PIEZAS.map(x=>`<option value="${x.n}">`).join("")}</datalist>
+      <select id="pz" class="field sel">
+        <option value="" ${S.pieza?"":"selected"} disabled>Elige una pieza</option>
+        ${PIEZAS.map(x=>`<option value="${x.n}" ${S.pieza===x.n?"selected":""}>${x.n}</option>`).join("")}
+      </select>
       ${sug.length?`<div class="stack"><span class="small muted">Por su kilometraje, a este auto le toca revisar:</span>
         <div class="row">${sug.map(s=>`<button type="button" class="chip due" data-pz="${s.x.n}">${s.x.n}</button>`).join("")}</div></div>`:""}
       <p class="err" id="err" role="alert"></p>
@@ -237,15 +242,14 @@ function p1(){
     </form>`;
   const pat=document.getElementById("pat"),pz=document.getElementById("pz"),car=document.getElementById("car");
   pat.oninput=()=>{const p=norm(pat.value);if(valida(p)){S.pat=p;S.auto=buscaAuto(p);render();const n=document.getElementById("pat");n.focus();n.setSelectionRange(n.value.length,n.value.length)}else{S.auto=null;car.innerHTML=`<span class="muted small">Escribe la patente completa</span>`}};
-  pz.oninput=()=>{S.pieza=pz.value};
+  pz.onchange=()=>{S.pieza=pz.value};
   document.querySelectorAll("[data-car]").forEach(b=>b.onclick=()=>{S.pat=b.dataset.car;S.auto=buscaAuto(S.pat);S.pieza=pz.value;render()});
   document.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{S.pieza=b.dataset.pz;pz.value=S.pieza});
   document.getElementById("f").onsubmit=e=>{
     e.preventDefault();const err=document.getElementById("err");const p=norm(pat.value);
     if(!valida(p)) return err.textContent="Escribe la patente como sale en la placa: 4 letras y 2 números (KXTR26) o 2 letras y 4 números (BB1234).";
-    const q=pz.value.trim().toLowerCase();
-    const m=PIEZAS.find(x=>x.n.toLowerCase()===q)||PIEZAS.find(x=>q&&x.n.toLowerCase().includes(q));
-    if(!m) return err.textContent="No encontramos esa pieza. Prueba con alternador, pastillas de freno, parachoques o batería.";
+    const m=PIEZAS.find(x=>x.n===pz.value);
+    if(!m) return err.textContent="Elige la pieza que necesitas en la lista.";
     S.pat=p;S.auto=buscaAuto(p);S.pieza=m.n;S.oferta=null;S.step=2;render();
   };
 }
